@@ -1,0 +1,33 @@
+# Project Hanzi data and software credits
+
+The learning interface combines independent works. Each dataset retains its own terms. Preserve these notices when redistributing the corresponding material. The copies in public/*.bin are standard gzip streams containing UTF-8 JSON. They are editable by decompressing and recompressing the JSON. The single-file edition contains the same data and credits.
+
+## Dictionary and vocabulary
+
+The dictionary uses [CC-CEDICT](https://cc-cedict.org), maintained by its contributors and distributed by [MDBG](https://www.mdbg.net/chinese/dictionary?page=cc-cedict). CC-CEDICT continues Paul Denisowski’s CEDICT project. Dictionary material and modifications are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The base snapshot comes from [krmanik/cedict-json](https://github.com/krmanik/cedict-json), cedict_ts.u8, Git blob f63fc2596eaa928ffff8a451b4b222b31b299b11. It contains 114,851 source records. The compiler converts numbered pinyin to marks, associates readings, orders senses, removes a replacement-character headword, and avoids duplicating identical source entries in the HSK layer. The resulting 118,668 records include alternate readings and senses for 111,652 unique simplified headwords. This is a bundled snapshot and may differ from the current MDBG download.
+
+HSK 3.0, 2025 exam outline. Data from [chinese-typing-practice.com/data/](https://chinese-typing-practice.com/data/), [marpalo/hsk-vocabulary-dataset](https://github.com/marpalo/hsk-vocabulary-dataset), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The full_definitions fields are derived from CC-CEDICT and remain CC BY-SA 4.0. See licenses/HSK-Notice.md. Changes include selecting an available reading, combining definitions and parts of speech, removing numerical sense suffixes for display, matching traditional spellings, converting to arrays, and sorting for study. Homographs retain distinct syllabus IDs. Some glossary senses are broad. The unglossed phrase 精彩纷呈 was checked against [HSK1.org, advanced list](https://media.hsk1.org/downloads/HSK7-9_Vocabulary_5600_Words_HSK3.0.pdf#page=89). The 儿 suffix in 口哨儿 uses the labelled base form 口哨 when necessary.
+
+The first 18,000 lines of [FrequencyWords](https://github.com/hermitdave/FrequencyWords), Herman / Hermit Dave, Chinese simplified 2018, supply approximate usage ranks from [OpenSubtitles2018](https://opus.nlpl.eu/OpenSubtitles2018.php). Frequency content and derivatives use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Film dialogue has a different distribution from ordinary writing. The learner decks are curated selections, not official rankings. The Kangxi sequence uses the Unicode Kangxi Radicals block and compatibility normalization.
+
+## Characters and stroke data
+
+[Make Me a Hanzi](https://github.com/skishore/makemeahanzi) by Shaunak Kishore and contributors. The 9,574 character records in characters.bin are derived from dictionary.txt (Unihan and CJKlib), under [LGPL 3 or later](https://www.gnu.org/licenses/lgpl-3.0.html). Field selection, compression, and grouping by character were performed for this project. Source and generation details are in scripts/fetch_data.py and scripts/compile_data.py. See licenses/MakeMeAHanzi.txt and licenses/LGPL.txt.
+
+The stroke outlines and medians in ink.bin derive from graphics.txt and Arphic PL KaitiM GB / PL UKai. Copyright 1999 Arphic Technology Co., Ltd. Provided without warranty. Adapted on 2026-12-26 by indexing strokes by character, adding radical indices when unambiguous, and compressing. All such modifications are freely available under the Arphic Public License, reproduced in licenses/Arphic.txt. The grouping marks identifiable component positions and does not infer a radical when ambiguous.
+
+[Hanzi Writer](https://github.com/chanind/hanzi-writer), David Chanin, MIT, licenses/Writer.txt. The library in lib/writer.js was bundled from the upstream TypeScript modules with a listener cleanup hook. The lab uses the local data loader. Independent freehand search uses ordered normalized stroke samples.
+
+## Examples and audio
+
+[Tatoeba](https://tatoeba.org) contributors provided the 3,175 Chinese and English example records in lib/examples.json, via [skillparty/proyecto_HSK](https://github.com/skillparty/proyecto_HSK/blob/main/assets/data/hsk_example_sentences.json), blob 559e370555474d22f3892e013b4b6d821b517ae9. Licensed under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Only tatoeba and tatoeba-pivot records with matching Chinese headwords and both English and pinyin fields were retained. The upstream project generated pinyin with pinyin-pro. The Spanish fields were removed. The original teaching prompts and worked lesson exchanges are separate from that dataset.
+
+The 40 word recordings in lib/recordings.json come from [AISHELL-3](https://www.openslr.org/93/), Beijing Shell Shell Technology Co., Ltd., via [fbngrm/mandarin-sentence-audio v1.1.0](https://github.com/fbngrm/mandarin-sentence-audio/tree/v1.1.0). Audio is MP3 from upstream, base64 encoded without changing the samples. Credits, conversion details, reference, original file IDs and the Apache License 2.0 appear in licenses/Audio-Notice.md, licenses/AISHELL3-original-readme.txt, licenses/AISHELL3-Apache-2.0.txt and the data records. No Tatoeba recordings are included. All other Mandarin playback uses the learner’s speech synthesizer.
+
+## Algorithms, software and design
+
+The scheduler is an independent implementation of the [FSRS-6 equations](https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm), Open Spaced Repetition community. Target retention defaults to 90 percent. Short learning delays and mastery thresholds are application policy.
+
+[sql.js](https://github.com/sql-js/sql.js) supplies the SQLite WASM runtime and JavaScript loader, adapted for browser ESM. [genanki](https://github.com/kerrickstaley/genanki) provides the Anki v11 schema and initial collection SQL. [fzstd](https://github.com/101arrowz/fzstd) provides Zstandard decoding. [JSZip](https://stuk.github.io/jszip/) reads and writes zip containers. Licenses are in licenses/SQL.txt, licenses/genanki.txt, licenses/fzstd.txt and licenses/JSZip.md.
+
+React, React DOM and Lucide notices are included in licenses/. Installed packages retain their own licenses. The Next.js build uses Noto Sans SC and Noto Serif SC from Fontsource, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). The offline edition uses installed fonts. The landscape and three practice illustrations were generated for this project. This independent app has no affiliation with the exam authority, Anki, Pleco or Duolingo.
