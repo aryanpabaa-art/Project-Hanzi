@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS backups (
+  id INTEGER PRIMARY KEY,
+  updated_at VARCHAR(40) NOT NULL,
+  state TEXT NOT NULL
+)
