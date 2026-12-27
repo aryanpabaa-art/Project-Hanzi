@@ -1,0 +1,38 @@
+{
+  "name": "project-hanzi",
+  "private": true,
+  "version": "1.1.0",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "offline": "node scripts/offline.cjs",
+    "test": "node scripts/test.cjs && node tests/pwa.cjs && node tests/installable.cjs",
+    "typecheck": "tsc --noEmit",
+    "postbuild": "node scripts/service-worker.cjs",
+    "test:components": "npm run offline && node tests/components.mjs",
+    "build:installable": "node scripts/installable.cjs",
+    "build:mac": "npm run offline && bash apple/make-mac.sh",
+    "build:pages": "node scripts/pages.cjs"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "framer-motion": "^12.0.0",
+    "jszip": "^3.10.1",
+    "@fontsource/noto-sans-sc": "^5.2.0",
+    "@fontsource/noto-serif-sc": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/node": "^22",
+    "typescript": "^5.8",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.5",
+    "autoprefixer": "^10.4",
+    "esbuild": "^0.28.1",
+    "linkedom": "^0.18.12"
+  }
+}

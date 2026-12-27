@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","include":["ui/**/*.tsx","lib/**/*.ts","scripts/standalone.tsx"]}
